@@ -1,29 +1,24 @@
 <!DOCTYPE html>
-<!-- Indica el idioma principal del contenido (puedes cambiar "en" por "es") -->
-<html lang="en">
+<html lang="es">
 
     <!-- =====================================================================
          1. HEAD: Configuración interna, fuentes e íconos externos
          ===================================================================== -->
     <head>
-        <!-- Permite acentos y caracteres especiales (ñ, á, é, etc.) -->
         <meta charset="utf-8" />
-        <!-- Ajusta la escala en pantallas móviles -->
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <!-- Metadatos para buscadores (Google): resumen y autor de la página -->
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <!-- Título en la pestaña del navegador -->
         <title>Entendimiento Inentendible</title>
-        <!-- Ícono pequeño (favicon) que aparece junto al título en la pestaña -->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         
         <!-- Librería externa para íconos vectoriales (Font Awesome) -->
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         
-        <!-- Tipografías cargadas desde Google Fonts (Lora y Open Sans) -->
+        <!-- Tipografías cargadas desde Google Fonts (incluye Space Mono y Playfair Display) -->
         <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
         
         <!-- Hoja de estilos principal (incluye Bootstrap 5 y el diseño del tema) -->
         <link href="css/styles.css" rel="stylesheet" />
@@ -32,18 +27,15 @@
     <!-- =====================================================================
          2. BODY: Todo el contenido visible de la página
          ===================================================================== -->
-    <body>
-        <body style="background-color: #040436;">
+    <body style="background-color: #040436;">
 
-       <!-- =================================================================
+        <!-- =================================================================
              3. NAVIGATION: Barra superior con solo el enlace principal
              ================================================================= -->
         <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
             <div class="container px-4 px-lg-5">
-                <!-- Nombre o marca del sitio en la esquina superior izquierda -->
                 <a class="navbar-brand" href="index.html">🤍🤍🤍🤍</a>
                 
-                <!-- Enlace único a la derecha (visible tanto en PC como en celular sin botón desplegable) -->
                 <ul class="navbar-nav ms-auto py-2 py-lg-0">
                     <li class="nav-item">
                         <a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Inicio</a>
@@ -52,7 +44,7 @@
             </div>
         </nav>
 
-      <!-- =================================================================
+        <!-- =================================================================
              4. PAGE HEADER: Portada principal con imagen local
              ================================================================= -->
         <header class="masthead" style="background-image: url('download (9).jpeg')">
@@ -68,117 +60,95 @@
             </div>
         </header>
 
-   <!-- =================================================================
-             5. MAIN CONTENT: Cuadrícula de fotografías, más filas y embebidos
+        <!-- =================================================================
+             5. MAIN CONTENT: Contenedor principal
              ================================================================= -->
-              <!-- Texto inicial sin columnas -->
-<!-- Fila con 2 columnas personalizadas (15% y 85%) -->
-<div class="row gx-4 mb-5 align-items-center">
+        <!-- Fila superior de introducción: Medusa pegada al texto + línea divisoria debajo -->
+            <div class="d-flex align-items-center pb-4 mb-5" style="border-bottom: 1px solid rgba(247, 247, 247, 0.25);">
+                <!-- Imagen de la medusa con tamaño fijo y un margen derecho pequeño (me-3) -->
+                <img src="medusa.png" class="rounded me-3" style="width: 55px; height: auto;" alt="Medusa" />
 
-    <!-- COLUMNA 1: 15% del ancho (ideal para fecha, ícono o número) -->
-    <div style="width: 10%;">
-       
-         <img src="medusa.png" class="img-fluid rounded mb-3" alt="Descripción de la foto 3" />
-
-                    
-    </div>
-
-    <!-- COLUMNA 2: 85% del ancho (para el texto principal o contenido) -->
-    <div style="width: 90%;">
-        <p class="mb-0" style="color: #f7f7f7; font-family: 'Space Mono', monospace; font-size: 1.5rem;text-indent: 1em;">
-            Todo empezó con un laboratorio de física....
-        </p>
-    </div>
-
-</div>
-            <!-- FIN
-        <div class="container px-4 px-lg-5">
+                <!-- Texto pegado justo al lado de la imagen -->
+                <p class="mb-0" style="color: #f7f7f7; font-family: 'Playfair Display', monospace; font-size: 1rem;">
+                    Todo empezó con un laboratorio de física....
+                </p>
+            </div>
 
             <!-- =============================================================
-                 FILA 1: 3 columnas de fotografías
+                 CUADRÍCULA DE 3 COLUMNAS INDEPENDIENTES (Sin huecos verticales)
+                 Para agregar más cosas abajo, mételas dentro de la columna que quieras
                  ============================================================= -->
-            <div class="row gx-4 gx-lg-5 mb-5">
+            <div class="row gx-4 gx-lg-5">
 
-                <!-- FOTOGRAFÍA 1 -->
-                <div class="col-12 col-md-4 mb-4">
-                    <div class="post-preview">
-                        <!-- 'img-fluid' ajusta la foto al ancho de la columna; 'rounded' suaviza las esquinas -->
-                        <img src="foto yo dormida.jpeg" class="img-fluid rounded mb-3" alt="Descripción de la foto 1" />
+                <!-- =========================================================
+                     COLUMNA 1 (Izquierda)
+                     ========================================================= -->
+                <div class="col-12 col-md-4">
+                    
+                    <!-- Elemento 1.1: Fotografía -->
+                    <div class="post-preview mb-4">
+                        <img src="foto yo dormida.jpeg" class="img-fluid rounded mb-2" alt="Foto 1" />
+                    </div>
+
+                    <!-- Elemento 1.2: Embebido de Spotify (queda al ras debajo de la foto) -->
+                    <div class="post-preview mb-4">
+                        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2x8oBuYaObjqHqgGuIUZ0b?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                        <p class="post-meta mt-2" style="color: #DBD7D9;">La primera canción que te recordó a mí, el día de ese beso...</p>
+                    </div>
+
+                </div>
+
+                <!-- =========================================================
+                     COLUMNA 2 (Centro)
+                     ========================================================= -->
+                <div class="col-12 col-md-4">
+                    
+                    <!-- Elemento 2.1: Contador de días -->
+                    <div class="mb-4">
+                        <div class="p-4 rounded shadow-sm text-center d-flex flex-column justify-content-center" style="background-color: #6B0310;">
+                            <p class="fs-5 mb-2" style="color: #f7f7f7; font-family: 'Space Mono', monospace;">Tiempo juntos</p>
+                            <h3 id="contador" class="fw-bold fs-4 mb-0">Cargando...</h3>
+                        </div>
+                    </div>
+
+                    <!-- Elemento 2.2: Embebido de YouTube (queda al ras debajo del contador) -->
+                     <div class="post-preview mb-4">
+                        <img src="foto beso.jpeg" class="img-fluid rounded mb-2" alt="Foto 1" />
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     COLUMNA 3 (Derecha)
+                     ========================================================= -->
+                <div class="col-12 col-md-4">
+                    
+                    <!-- Elemento 3.1: Fotografía vertical -->
+                    <div class="post-preview mb-4">
+                        <img src="foto semaforo corazon.jpeg" class="img-fluid rounded mb-2" alt="Foto semáforo" />
+                    </div>
+
+                    <!-- Elemento 3.2: Siguiente foto o nota debajo del semáforo -->
+                    <div class="post-preview mb-4">
+                        <img src="gif gato gris.gif" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
+                        <p class="post-meta" style="color: #DBD7D9;">Te amo mucho y todo esto está hecho con mucho amor, me pongo como ese gato gris cada que te veo -Mariana</p>
                         
                     </div>
-                </div>
 
-                <!-- CONTADOR DE DÍAS -->
-              <!-- COLUMNA 1 DE LA FILA (33.33% de la cuadrícula) -->
-<div class="col-12 col-md-4 mb-4">
-    <div class="p-4 rounded shadow-sm text-center h-99 d-flex flex-column justify-content-center" style="background-color: #6B0310">
-        <p class="Space Mono fs-5" style="color: #f7f7f7;">Nuestro tiempo</p>
-        <h3 id="contador" class="fw-bold fs-5 mb-0">Cargando...</h3>
-    </div>
-</div>
-
-                <!-- FOTOGRAFÍA 3 -->
-                <div class="col-12 col-md-4 mb-4">
-                    <div class="post-preview">
-                        <img src="foto semaforo corazon.jpeg" class="img-fluid rounded mb-3" alt="Descripción de la foto 3" />
-                       
-                    </div>
                 </div>
 
             </div>
-            <!-- FIN DE LA FILA 1 -->
-
-
-            <!-- =============================================================
-                 FILA 2: Cómo agregar nuevas filas y columnas abajo (ejemplo con embebidos)
-                 Para crear otra fila nueva, solo copia desde <div class="row..."> hasta su </div>
-                 ============================================================= -->
-            <div class="row gx-4 gx-lg-5 mb-5">
-
-                <!-- COLUMNA CON EMBEBIDO DE SPOTIFY (4 de 12 espacios) -->
-                <div class="col-12 col-md-4 mb-4">
-                    <div class="post-preview">
-                        <!-- En Spotify: Compartir -> Insertar pista/playlist -> Copiar código -->
-                        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        <p class="post-meta mt-2">Nuestra canción</p>
-                    </div>
-                </div>
-
-                <!-- COLUMNA CON EMBEBIDO DE YOUTUBE (4 de 12 espacios) -->
-                <div class="col-12 col-md-4 mb-4">
-                    <div class="post-preview">
-                        <!-- 'ratio ratio-16x9' hace que el video nunca se deforme en celulares -->
-                        <div class="ratio ratio-16x9 rounded overflow-hidden">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" allowfullscreen></iframe>
-                        </div>
-                        <p class="post-meta mt-2">Video guardado</p>
-                    </div>
-                </div>
-
-                <!-- COLUMNA CON OTRA FOTO O NOTA (4 de 12 espacios) -->
-                <div class="col-12 col-md-4 mb-4">
-                    <div class="post-preview">
-                        <img src="foto4.jpg" class="img-fluid rounded mb-3" alt="Descripción de la foto 4" />
-                        <h2 class="post-title fs-5">Otro recuerdo</h2>
-                        <p class="post-meta">Diciembre, 2026</p>
-                    </div>
-                </div>
-
-            </div>
-            <!-- FIN DE LA FILA 2 -->
+            <!-- FIN DE LA CUADRÍCULA -->
 
         </div>
 
         <!-- =================================================================
-             6. FOOTER: Pie de página minimalista con íconos sociales y copyright
+             6. FOOTER: Pie de página
              ================================================================= -->
-        <footer class="border-top">
+        <footer class="border-top mt-5">
             <div class="container px-4 px-lg-5">
                 <div class="row gx-4 gx-lg-5 justify-content-center">
                     <div class="col-md-10 col-lg-8 col-xl-7">
-                        <!-- Aqui puedo poner para que adrian meta cositas sin que tenga que hacer codigo  -->
-                      
-                        
+                        <!-- Aquí podrás agregar el formulario para Adrián más adelante -->
                     </div>
                 </div>
             </div>
@@ -187,38 +157,24 @@
         <!-- =====================================================================
              7. SCRIPTS: Funcionalidad interactiva (NO BORRAR)
              ===================================================================== -->
-        <!-- JavaScript oficial de Bootstrap 5 (hace funcionar el menú desplegable en móviles) -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Script propio del tema (controla cómo se oculta/muestra la barra superior al hacer scroll) -->
         <script src="js/scripts.js"></script>
-        <!-- =================================================================
-             SCRIPT DEL CONTADOR
-             ================================================================= -->
+
+        <!-- SCRIPT DEL CONTADOR -->
         <script>
-            // 1. Cambia esta fecha por la suya (Formato: "AAAA-MM-DDTHH:MM:SS")
             const fechaInicio = new Date("2026-07-11T00:00:00");
 
             function actualizarContador() {
                 const ahora = new Date();
-                // Calcula la diferencia en milisegundos
                 const diferencia = ahora - fechaInicio;
-
-                // Convierte los milisegundos a días, horas, minutos y segundos
                 const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
-             
 
-                // Inserta el texto actualizado dentro del <h3 id="contador">
-                document.getElementById("contador").innerText =
-                    `${dias} días`;
-
-                    const elementoContador = document.getElementById("contador");
-
-elementoContador.innerText = `${dias} días`;
-elementoContador.style.color = "#DBD7D9"; // Cambia por tu color HEX
-elementoContador.style.fontFamily = "'Playfair Display', Bitcount Grid Double"; // Cambia por tu fuente
+                const elementoContador = document.getElementById("contador");
+                elementoContador.innerText = `${dias} días`;
+                elementoContador.style.color = "#DBD7D9";
+                elementoContador.style.fontFamily = "'Playfair Display', serif";
             }
 
-            // Ejecuta la función inmediatamente al cargar y luego cada 1000 ms (1 segundo)
             actualizarContador();
             setInterval(actualizarContador, 1000);
         </script>
