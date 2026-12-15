@@ -15,13 +15,75 @@
         <!-- Librería externa para íconos vectoriales (Font Awesome) -->
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         
-        <!-- Tipografías cargadas desde Google Fonts (incluye Space Mono y Playfair Display) -->
+        <!-- Tipografías cargadas desde Google Fonts (incluye Space Mono, Playfair Display y Kalam) -->
         <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Playfair+Display:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
         
         <!-- Hoja de estilos principal (incluye Bootstrap 5 y el diseño del tema) -->
         <link href="css/styles.css" rel="stylesheet" />
+
+        <!-- Estilos personalizados para la tarjeta tipo libreta -->
+        <style>
+            .page {
+              position: relative;
+              box-sizing: border-box;
+              max-width: 100%;
+              isolation: isolate;
+              font-family: 'Kalam', cursive;
+              font-size: 18px;
+              border-radius: 10px;
+              background: #fff;
+              background-image: linear-gradient(#f5f5f0 1.35rem, #ccc 1.45rem);
+              background-size: 100% 1.45rem;
+              line-height: 1.45rem;
+              padding: 1.5rem 1rem 0.6rem 4.2rem;
+            }
+
+            .page::before,
+            .page::after {
+              position: absolute;
+              content: "";
+              bottom: 10px;
+              width: 40%;
+              height: 10px;
+              box-shadow: 0 5px 14px rgba(0, 0, 0, 0.7);
+              z-index: -1;
+              transition: all 0.3s ease;
+            }
+
+            .page::before {
+              left: 15px;
+              transform: skew(-5deg) rotate(-5deg);
+            }
+
+            .page::after {
+              right: 15px;
+              transform: skew(5deg) rotate(5deg);
+            }
+
+            .page:hover::before,
+            .page:hover::after {
+              box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+            }
+
+            .margin {
+              position: absolute;
+              border-left: 1px solid #d88;
+              height: 100%;
+              left: 3.2rem;
+              top: 0;
+            }
+
+            .page p {
+              margin: 0;
+              text-indent: 1rem;
+              padding-bottom: 1.45rem;
+              color: #000000;
+              font-family: 'Kalam', cursive;
+              line-height: 1.45rem;
+            }
+        </style>
     </head>
 
     <!-- =====================================================================
@@ -61,20 +123,19 @@
         </header>
 
         <!-- =================================================================
-             5. MAIN CONTENT: Contenedor principal
+             5. MAIN CONTENT: Contenedor principal (este es el que da el margen lateral)
              ================================================================= -->
-        <!-- Fila superior de introducción: Medusa pegada al texto + línea divisoria debajo -->
+        <div class="container px-4 px-lg-5">
+
+            <!-- Fila superior de introducción + línea divisoria debajo -->
             <div class="d-flex align-items-center pb-4 mb-5" style="border-bottom: 1px solid rgba(247, 247, 247, 0.25);">
-          
-                <!-- Texto pegado justo al lado de la imagen -->
-                <p class="mb-0" style="color: #f7f7f7; font-family: 'Playfair Display', monospace; font-size: 1rem;">
+                <p class="mb-0" style="color: #f7f7f7; font-family: 'Playfair Display', serif; font-size: 1.15rem;">
                     Todo empezó con un laboratorio de física....
                 </p>
             </div>
 
             <!-- =============================================================
-                 CUADRÍCULA DE 3 COLUMNAS INDEPENDIENTES (Sin huecos verticales)
-                 Para agregar más cosas abajo, mételas dentro de la columna que quieras
+                 CUADRÍCULA DE 3 COLUMNAS INDEPENDIENTES
                  ============================================================= -->
             <div class="row gx-4 gx-lg-5">
 
@@ -88,26 +149,30 @@
                         <img src="foto yo dormida.jpeg" class="img-fluid rounded mb-2" alt="Foto 1" />
                     </div>
 
-                    <!-- Elemento 1.2: Embebido de Spotify (queda al ras debajo de la foto) -->
+                    <!-- Elemento 1.2: Embebido de Spotify -->
                     <div class="post-preview mb-4">
                         <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2x8oBuYaObjqHqgGuIUZ0b?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                         <p class="post-meta mt-2" style="color: #DBD7D9;">La primera canción que te recordó a mí, el día de ese beso...</p>
                     </div>
-                   <!-- Nota estilo libreta -->
-<div class="mb-4">
-    <div class="page">
-        <div class="margin"></div>
-        <p class="Kalam" style="color: #000000;">Hice este dominio aparte porque quiero tener un espacio que no se tenga que pagar cada mes, ya que estaremos juntos muchos años. me gustaría un dominio propio para todas estas cosas que nos recuerdan nuestra historia, y conforme avancen mis habilidades iré agregando más cosas, para hacerte a tí más fácil el poner cosas sin mi ayuda- Mariane★ </p>
-    </div>
-</div>
 
-<div class="post-preview mb-4">
-                        <img src="foto halloween.jpeg" class="img-fluid rounded mb-2" alt="Foto 1" />
-                        <p class="post-meta mt-2" style="color: #DBD7D9;">Ese día yo quería animarte, Rojo te habpia regañado y a mí no me gustaba verte triste... pero resulta que tú fingías estar triste porque te gustaba que me acercara</p>
+                    <!-- Elemento 1.3: Nota estilo libreta -->
+                    <div class="mb-4">
+                        <div class="page">
+                            <div class="margin"></div>
+                            <p class="Kalam" style="color: #000000;">Hice este dominio aparte porque quiero tener un espacio que no se tenga que pagar cada mes, ya que estaremos juntos muchos años. me gustaría un dominio propio para todas estas cosas que nos recuerdan nuestra historia, y conforme avancen mis habilidades iré agregando más cosas, para hacerte a tí más fácil el poner cosas sin mi ayuda- Mariane★</p>
+                        </div>
                     </div>
+
+                    <!-- Elemento 1.4: Foto Halloween -->
                     <div class="post-preview mb-4">
-                        <img src="foto adrian pedida.jpeg" class="img-fluid rounded mb-2" alt="Foto 1" />
-                        <p class="post-meta mt-2" style="color: #DBD7D9;">Esta foto de ti me encanta y es del día en que me pediste ser tu novia </p>
+                        <img src="foto halloween.jpeg" class="img-fluid rounded mb-2" alt="Foto Halloween" />
+                        <p class="post-meta mt-2" style="color: #DBD7D9;">Ese día yo quería animarte, Rojo te había regañado y a mí no me gustaba verte triste... pero resulta que tú fingías estar triste porque te gustaba que me acercara</p>
+                    </div>
+
+                    <!-- Elemento 1.5: Foto pedida -->
+                    <div class="post-preview mb-4">
+                        <img src="foto adrian pedida.jpeg" class="img-fluid rounded mb-2" alt="Foto pedida" />
+                        <p class="post-meta mt-2" style="color: #DBD7D9;">Esta foto de ti me encanta y es del día en que me pediste ser tu novia</p>
                     </div>
 
                 </div>
@@ -125,41 +190,44 @@
                         </div>
                     </div>
 
-                    <!-- Elemento 2.2: Embebido de YouTube (queda al ras debajo del contador) -->
-                     <div class="post-preview mb-4">
-                        <img src="foto beso.jpeg" class="img-fluid rounded mb-2" alt="Foto 1" />
+                    <!-- Elemento 2.2: Foto beso -->
+                    <div class="post-preview mb-4">
+                        <img src="foto beso.jpeg" class="img-fluid rounded mb-2" alt="Foto beso" />
                     </div>
 
-                     <!-- Embebido de PDF -->
-                     <!-- Embebido de PDF -->
-<div class="post-preview mb-4">
-    <div class="rounded overflow-hidden shadow-sm" style="border: 1px solid rgba(247, 247, 247, 0.2); background-color: #ffffff;">
-        <iframe
-            src="practica-8.pdf#toolbar=0&navpanes=0"
-            width="100%"
-            height="420"
-            style="border: none; display: block;"
-            title="Práctica 8 - Calor específico">
-        </iframe>
-    </div>
-    <p class="post-meta mt-2" style="color: #DBD7D9;">No logré encontrar la práctica 1 pero esto es del lab donde nos conocimos </p>
-</div>
-  <div class="post-preview mb-4">
-                        <img src="foto multimetro.jpeg" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
-                        <p class="post-meta" style="color: #DBD7D9;">Al día de hoy creo que es el mejor regalo que me han dado</p>
-                        
+                    <!-- Elemento 2.3: Embebido de PDF -->
+                    <div class="post-preview mb-4">
+                        <div class="rounded overflow-hidden shadow-sm" style="border: 1px solid rgba(247, 247, 247, 0.2); background-color: #ffffff;">
+                            <iframe
+                                src="practica-8.pdf#toolbar=0&navpanes=0"
+                                width="100%"
+                                height="420"
+                                style="border: none; display: block;"
+                                title="Práctica 8 - Calor específico">
+                            </iframe>
+                        </div>
+                        <p class="post-meta mt-2" style="color: #DBD7D9;">No logré encontrar la práctica 1 pero esto es del lab donde nos conocimos</p>
                     </div>
+
+                    <!-- Elemento 2.4: Foto multímetro -->
+                    <div class="post-preview mb-4">
+                        <img src="foto multimetro.jpeg" class="img-fluid rounded mb-2" alt="Foto multímetro" />
+                        <p class="post-meta" style="color: #DBD7D9;">Al día de hoy creo que es el mejor regalo que me han dado</p>
+                    </div>
+
+                    <!-- Elemento 2.5: Segunda canción de Spotify -->
                     <div class="post-preview mb-4">
                         <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2BPmAFsiy6vwDceybqIAjw?utm_source=generator&si=8b782722b3064f09" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                         <p class="post-meta mt-2" style="color: #DBD7D9;">Esta canción es de un momento igualmente especial....</p>
                     </div>
+
+                    <!-- Elemento 2.6: Flores rosas -->
                     <div class="post-preview mb-4">
-                        <img src="flores rosas.jpeg" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
+                        <img src="flores rosas.jpeg" class="img-fluid rounded mb-2" alt="Flores rosas" />
                         <p class="post-meta" style="color: #DBD7D9;">Estas flores me las diste después de haberte enojado conmigo cuando pensaste que no te seguiría a donde fueras, me alegra haber tenido esa pelea porque ahí nos quedó claro lo mucho que estábamos dispuestos a hacer el uno por el otro</p>
-                        
                     </div>
+
                 </div>
-               
 
                 <!-- =========================================================
                      COLUMNA 3 (Derecha)
@@ -171,29 +239,32 @@
                         <img src="foto semaforo corazon.jpeg" class="img-fluid rounded mb-2" alt="Foto semáforo" />
                     </div>
 
-                    <!-- Elemento 3.2: Siguiente foto o nota debajo del semáforo -->
+                    <!-- Elemento 3.2: GIF gato gris -->
                     <div class="post-preview mb-4">
-                        <img src="gif gato gris.gif" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
+                        <img src="gif gato gris.gif" class="img-fluid rounded mb-2" alt="GIF gato gris" />
                         <p class="post-meta" style="color: #DBD7D9;">Te amo mucho y todo esto está hecho con mucho amor, me pongo como ese gato gris cada que te veo -Mariana</p>
-                        
                     </div>
-                     <div class="post-preview mb-4">
-                        <img src="Dibujo colegio militar.jpeg" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
-                        <p class="post-meta" style="color: #DBD7D9;">Este dibujo lo hice en el día en que nos conocimos, el 01/Febrero/2024</p>
-                        
-                    </div>
-                     <div class="post-preview mb-4">
-                        <img src="foto camion 11 de mayo.jpeg" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
-                        <p class="post-meta" style="color: #DBD7D9;">Esta foto es del día que dijimos lo que sentíamos. 11/Mayo/2026</p>
-                        
-                    </div>
-                     <div class="post-preview mb-4">
-                        <img src="corazones rosas.gif" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
-                        
-                    </div>
+
+                    <!-- Elemento 3.3: Dibujo colegio militar -->
                     <div class="post-preview mb-4">
-                        <img src="gatito con corazon.gif" class="img-fluid rounded mb-2" alt="Otro recuerdo" />
-                        
+                        <img src="Dibujo colegio militar.jpeg" class="img-fluid rounded mb-2" alt="Dibujo colegio militar" />
+                        <p class="post-meta" style="color: #DBD7D9;">Este dibujo lo hice en el día en que nos conocimos, el 01/Febrero/2024</p>
+                    </div>
+
+                    <!-- Elemento 3.4: Foto camión -->
+                    <div class="post-preview mb-4">
+                        <img src="foto camion 11 de mayo.jpeg" class="img-fluid rounded mb-2" alt="Foto camión 11 de mayo" />
+                        <p class="post-meta" style="color: #DBD7D9;">Esta foto es del día que dijimos lo que sentíamos. 11/Mayo/2026</p>
+                    </div>
+
+                    <!-- Elemento 3.5: GIF corazones rosas -->
+                    <div class="post-preview mb-4">
+                        <img src="corazones rosas.gif" class="img-fluid rounded mb-2" alt="GIF corazones rosas" />
+                    </div>
+
+                    <!-- Elemento 3.6: GIF gatito con corazón -->
+                    <div class="post-preview mb-4">
+                        <img src="gatito con corazon.gif" class="img-fluid rounded mb-2" alt="GIF gatito con corazón" />
                     </div>
 
                 </div>
@@ -202,6 +273,7 @@
             <!-- FIN DE LA CUADRÍCULA -->
 
         </div>
+        <!-- FIN DEL CONTENEDOR PRINCIPAL -->
 
         <!-- =================================================================
              6. FOOTER: Pie de página
